@@ -1,0 +1,31 @@
+:root{
+  --bg:oklch(14% 0.01 280); --surface:oklch(19% 0.012 280); --text:oklch(96% 0 0); --muted:oklch(76% 0.01 280);
+  --accent:oklch(82% 0.16 80); --line:oklch(100% 0 0 / 0.08);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --r:16px; --pad:8px;
+  --t-sm:0.9375rem; --t-md:1.0625rem; --t-lg:1.375rem; --t-xl:clamp(2.25rem,6vw,3.5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--text);font:400 var(--t-md)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100svh;display:flex;flex-direction:column}
+main{width:min(880px,100% - 2*var(--s3));margin-inline:auto;padding-block:var(--s5) var(--s4);flex:1}
+h1{font-size:var(--t-xl);line-height:1.1;font-weight:800;text-wrap:balance;letter-spacing:-0.01em}
+h2{font-size:var(--t-lg);margin-block:var(--s4) var(--s1);text-wrap:balance}
+p,li{text-wrap:pretty;color:var(--muted);max-width:62ch}
+p+p{margin-top:var(--s2)}
+ul{padding-inline-start:var(--s3);margin-top:var(--s1)}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.head{display:flex;align-items:center;gap:var(--s3)}
+.head img{width:88px;height:88px;border-radius:50%}
+.lead{font-size:var(--t-lg);color:var(--text);margin-top:var(--s3)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding-inline:var(--s3);margin-top:var(--s3);border-radius:999px;
+  background:var(--accent);color:oklch(18% 0.02 80);font-weight:700;text-decoration:none;transition:transform 150ms ease-out}
+.cta:active{transform:scale(0.97)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s3);margin-top:var(--s5)}
+figure{background:var(--surface);border-radius:var(--r);padding:var(--pad)}
+figure img{display:block;width:100%;height:auto;border-radius:calc(var(--r) - var(--pad))}
+figcaption{padding:var(--s2) var(--s1) var(--s1);font-size:var(--t-sm);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:var(--s3);text-align:center;font-size:var(--t-sm);color:var(--muted)}
+footer a{margin-inline:var(--s1)}
+@media (max-width:560px){.shots{grid-template-columns:1fr}.head img{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
